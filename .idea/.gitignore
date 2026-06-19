@@ -1,0 +1,11 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+/lobby-history-service/target/
+/demo-rest/target/
+/matchmaking-api-contract/target/
+/matchmaking-events-contract/target/
+/grpc-enrichment-client/target/
+/grpc-pcb-analytics-server/target/
+/notification-service/target/
+/matchmaking-grpc-contract/target/

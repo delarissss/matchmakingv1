@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>edu.rutmiit.demo</groupId>
+    <artifactId>matchmakingv1</artifactId>
+    <version>1.0</version>
+    <packaging>pom</packaging>
+    <modules>
+        <!-- Контракты (библиотеки без main) — собираются первыми -->
+        <module>matchmaking-api-contract</module>
+        <module>matchmaking-grpc-contract</module>
+        <module>matchmaking-events-contract</module>
+
+        <!-- Сервисы — зависят от контрактов -->
+        <module>demo-rest</module>
+        <module>lobby-history-service</module>
+        <module>grpc-analytics-server</module>
+        <module>grpc-enrichment-client</module>
+        <module>notification-service</module>
+    </modules>
+
+</project>

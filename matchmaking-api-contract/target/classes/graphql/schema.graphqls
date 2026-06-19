@@ -1,0 +1,131 @@
+scalar DateTime
+
+enum RoomStatus { WAITING, READY, IN_MATCH, FINISHED }
+enum PlayerStatus { ONLINE, IN_ROOM, IN_MATCH, OFFLINE }
+enum TeamType { A, B }
+
+type Player {
+    id: ID!
+    username: String!
+    region: String!
+    rating: Int!
+    status: PlayerStatus!
+    matchesPlayed: Int!
+    wins: Int!
+    winRate: Float!
+}
+
+type PlayerSummary {
+    id: ID!
+    username: String!
+    rating: Int!
+    status: PlayerStatus!
+    winRate: Float!
+}
+
+type Room {
+    id: ID!
+    name: String!
+    creatorId: ID!
+    creator: Player
+    region: String!
+    status: RoomStatus!
+    currentPlayersCountTeamA: Int!
+    currentPlayersCountTeamB: Int!
+    readyPlayersCount: Int!
+    playersTeamA: [PlayerSummary!]!
+    playersTeamB: [PlayerSummary!]!
+    averageRating: Float
+    createdAt: DateTime!
+    updatedAt: DateTime!
+}
+
+type RoomSummary {
+    id: ID!
+    name: String!
+    region: String!
+    status: RoomStatus!
+    currentPlayersCountTeamA: Int!
+    currentPlayersCountTeamB: Int!
+    currentPlayers: Int!
+}
+
+type PageInfo {
+    pageNumber: Int!
+    pageSize: Int!
+    totalPages: Int!
+    last: Boolean!
+}
+
+type RoomSummaryConnection {
+    content: [RoomSummary!]!
+    pageInfo: PageInfo!
+    totalElements: Int!
+}
+
+type PlayerConnection {
+    content: [Player!]!
+    pageInfo: PageInfo!
+    totalElements: Int!
+}
+
+input CreatePlayerInput { username: String!, region: String! }
+input UpdatePlayerInput { username: String!, region: String! }
+input PatchPlayerInput { username: String, region: String, isReady: Boolean }
+
+input CreateRoomInput { name: String!, creatorId: ID! }
+
+input UpdateRoomInput {
+    playerId: ID!
+    name: String!
+}
+
+input PatchRoomInput {
+    playerId: ID!
+    name: String
+}
+
+input JoinRoomInput { playerId: ID!, team: TeamType! }
+input LeaveRoomInput { playerId: ID! }
+input StartMatchInput { playerId: ID! }
+
+input RoomFilter {
+    region: String
+    status: RoomStatus
+}
+
+input PlayerFilter {
+    region: String
+    status: PlayerStatus
+    usernameSearch: String
+}
+
+input FinishMatchInput {
+    playerId: ID!
+    winningTeam: TeamType!
+}
+
+type Query {
+    room(id: ID!): Room
+    rooms(filter: RoomFilter, page: Int = 0, size: Int = 20): RoomSummaryConnection!
+    roomsByStatus(status: RoomStatus!, page: Int = 0, size: Int = 20): RoomSummaryConnection!
+    player(id: ID!): Player
+    players(filter: PlayerFilter, page: Int = 0, size: Int = 20): PlayerConnection!
+}
+
+type Mutation {
+    createPlayer(input: CreatePlayerInput!): Player!
+    updatePlayer(id: ID!, input: UpdatePlayerInput!): Player!
+    patchPlayer(id: ID!, input: PatchPlayerInput!): Player!
+    deletePlayer(id: ID!): Boolean!
+
+    createRoom(input: CreateRoomInput!): Room!
+    updateRoom(id: ID!, input: UpdateRoomInput!): Room!
+    patchRoom(id: ID!, input: PatchRoomInput!): Room!
+    deleteRoom(id: ID!): Boolean!
+
+    joinRoom(roomId: ID!, input: JoinRoomInput!): Room!
+    leaveRoom(roomId: ID!, input: LeaveRoomInput!): Room
+    startMatch(roomId: ID!, input: StartMatchInput!): Room!
+    finishMatch(roomId: ID!, input: FinishMatchInput!): Room!
+}

@@ -1,0 +1,6 @@
+edu\rutmiit\demo\lobbyhistory\controller\LobbyHistoryController.class
+edu\rutmiit\demo\lobbyhistory\storage\LobbyHistoryStorage.class
+edu\rutmiit\demo\lobbyhistory\listener\LobbyHistoryEventListener.class
+edu\rutmiit\demo\lobbyhistory\config\RabbitMQConfig.class
+edu\rutmiit\demo\lobbyhistory\LobbyHistoryServiceApplication.class
+edu\rutmiit\demo\lobbyhistory\model\LobbyRecord.class

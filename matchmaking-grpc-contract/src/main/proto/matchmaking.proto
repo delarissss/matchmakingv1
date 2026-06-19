@@ -1,0 +1,22 @@
+syntax = "proto3";
+option java_package = "edu.rutmiit.demo.grpc";
+
+option java_multiple_files = true;
+
+package matchmaking;
+
+service MatchmakingAnalyticsService {
+    rpc AnalyzePlayerProfile (PlayerMetricsRequest) returns (PlayerMetricsResponse);
+}
+
+message PlayerMetricsRequest {
+    int64 player_id = 1;
+    int32 mmr       = 2;
+    string team     = 3;
+    int64 room_id   = 4;
+}
+
+message PlayerMetricsResponse {
+    int64 player_id    = 1;
+    string ranked_tier = 2;
+}
